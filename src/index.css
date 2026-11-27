@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/* Self-hosted fonts shared with the Leverage Labs site */
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Onest";
+  src: url("/fonts/onest.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Caveat";
+  src: url("/fonts/caveat.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@theme inline {
+  --color-background: #ffffff;
+  --color-canvas: #fafaf7;
+
+  --color-ink: #0a0a0a;
+  --color-ink-muted: #6b6b6b;
+  --color-hairline: #ececec;
+
+  --color-sky: #b8def2;
+  --color-sky-tint: #dcecf6;
+  --color-sky-bold: #4a9fd1;
+  --color-sky-bold-dk: #3684b8;
+
+  --color-butter: #fbe481;
+  --color-blush: #fba0a1;
+  --color-electric: #fcf903;
+
+  /* Chartreuse. Brand only. Never decoration. */
+  --color-brand: #e4f323;
+  --color-brand-dk: #c8d81e;
+
+  --color-cream: #f4f2f0;
+  --color-cream-dk: #e8e5e1;
+
+  --color-footer: #1a1919;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-wordmark: "Onest", system-ui, sans-serif;
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-handwritten: "Caveat", cursive;
+}
+
+.wordmark {
+  font-family: var(--font-wordmark);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* The soft gray watercolor is the primary background for the whole app.
+   Fixed attachment so it reads as a painted canvas, not a repeating tile. */
+body {
+  background-color: var(--color-background);
+  background-image: url("/watercolors/gray.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* iOS Safari ignores background-attachment: fixed. Fall back to normal
+   scroll so the texture still shows, just not pinned. */
+@supports (-webkit-touch-callout: none) {
+  body {
+    background-attachment: scroll;
+  }
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-sky-bold);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(184, 222, 242, 0.55);
+  color: var(--color-ink);
+}
+
+.font-display {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.032em;
+  line-height: 1.04;
+}
+
+.italic-accent {
+  font-style: italic;
+}
+
+.handwritten {
+  font-family: var(--font-handwritten);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.hairline {
+  height: 1px;
+  background: var(--color-hairline);
+}
+
+/* Section washes. Gray is the body default; pink and sky are accents. */
+.wash-gray {
+  background-image: url("/watercolors/gray.jpg");
+  background-size: cover;
+  background-position: center;
+}
+.wash-sky {
+  background-image: url("/watercolors/sky.jpg");
+  background-size: cover;
+  background-position: center;
+}
+.wash-pink {
+  background-image: url("/watercolors/pink.jpg");
+  background-size: cover;
+  background-position: center;
+}
+.wash-black {
+  background-image: url("/watercolors/black.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Chartreuse watercolor fill — used on primary buttons so the brand color
+   reads as the same painted texture as the brand palette, not flat ink. */
+.chartreuse-watercolor {
+  background-color: var(--color-brand);
+  background-image: url("/watercolors/chartreuse.jpg");
+  background-size: cover;
+  background-position: center;
+}
